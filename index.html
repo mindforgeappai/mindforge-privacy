@@ -1,63 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MindForge Privacy Policy</title>
+  <meta name="description" content="What the MindForge app collects, what stays on your device, and how anonymous analytics are used." />
+  <meta property="og:title" content="MindForge Privacy Policy" />
+  <meta property="og:description" content="What MindForge collects, what stays on your device, and how anonymous analytics are used." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://mindforgeappai.github.io/mindforge-privacy/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MindForge Privacy Policy" />
+  <meta name="twitter:description" content="What MindForge collects, what stays on your device, and how anonymous analytics are used." />
+  <meta name="twitter:image" content="https://mindforgeappai.github.io/mindforge-privacy/og.png" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 680px; margin: 0 auto; padding: 24px; line-height: 1.7; color: #333; background: #fafafa; }
-    h1 { font-size: 1.8em; margin-bottom: 4px; }
-    h2 { font-size: 1.2em; margin-top: 2em; color: #111; }
-    p, li { font-size: 0.95em; }
-    .date { color: #888; font-size: 0.85em; }
-    a { color: #0d9488; }
+    /* Same palette as the app. Night: graphite surfaces, off-white text.
+       Day: warm paper surfaces, charcoal text. */
+    :root {
+      --bg: #101114; --card: #191c21; --surface: #23272e;
+      --line: #363c46; --line-soft: #2a2f37;
+      --text: #f2f1ee; --text-2: #adb4bf; --text-3: #929caa;
+      --teal: #3dffd2; --purple: #b49bff; --amber: #ffc55c; --rose: #ff8a9e;
+      --spectrum: linear-gradient(100deg, #3de8ff, #b06bff, #ff5bd0, #ffc53d);
+      --tint: 14%;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f2ed; --card: #fffdf9; --surface: #ebe8e1;
+        --line: #adb1b6; --line-soft: #d5d3cd;
+        --text: #22262d; --text-2: #494f59; --text-3: #585f6a;
+        --teal: #245c61; --purple: #604782; --amber: #72501f; --rose: #8f463d;
+        --spectrum: linear-gradient(100deg, #0e8fa8, #7a3fd0, #c4309a, #b07a10);
+        --tint: 12%;
+      }
+      .logo-night { display: none; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .logo-day { display: none; }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    img { display: block; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); }
+    nav.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+    .nav-inner { max-width: 680px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-inner img { height: 26px; width: auto; }
+    .hero { padding: 64px 0 40px; }
+    .hero h1 { font-size: clamp(38px, 9vw, 56px); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 22px; text-wrap: balance; }
+    .spectrum { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .hero-intro { font-size: 17px; color: var(--text-2); max-width: 56ch; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 17px; }
+    .section-label { margin: 40px 0 14px; }
+    .text-link { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 3px; }
+    .text-link:hover { text-decoration-color: var(--text); }
+    .row { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 14px 18px; text-decoration: none; color: var(--text); }
+    .row:hover { background: var(--surface); }
+    .row-title { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .row-meta { font-size: 13px; color: var(--text-3); margin-top: 1px; }
+    .arrow { margin-left: auto; flex: none; width: 16px; height: 16px; stroke: var(--text-3); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) var(--tint), transparent); color: var(--accent); }
+    .icon svg { width: 22px; height: 22px; }
+    .a-teal { --accent: var(--teal); } .a-purple { --accent: var(--purple); }
+    .a-amber { --accent: var(--amber); } .a-rose { --accent: var(--rose); }
+    footer { border-top: 1px solid var(--line-soft); padding: 40px 0 56px; margin-top: 56px; }
+    footer img { height: 26px; width: auto; margin: 0 auto 14px; }
+    footer p { text-align: center; font-size: 13px; color: var(--text-3); }
+    .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .footer-links a { color: var(--text-2); font-size: 13px; font-weight: 600; padding: 12px 10px; }
+    .footer-links a:hover { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    @media (max-width: 480px) { .hero { padding-top: 44px; } .nav-inner .eyebrow { display: none; } }
+    .doc { padding-top: 56px; }
+    .doc h1 { font-size: clamp(34px, 8vw, 48px); font-weight: 700; line-height: 1.06; letter-spacing: -0.02em; margin: 14px 0 8px; }
+    .doc .date { font-size: 14px; color: var(--text-3); margin-bottom: 28px; }
+    .doc h2 { font-size: 20px; font-weight: 700; line-height: 1.25; margin: 36px 0 10px; }
+    .doc p, .doc li { font-size: 16px; color: var(--text-2); max-width: 68ch; }
+    .doc p + p, .doc ul + p, .doc p + ul { margin-top: 12px; }
+    .doc ul { padding-left: 22px; }
+    .doc li + li { margin-top: 6px; }
+    .doc strong { color: var(--text); font-weight: 600; }
+    .doc a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 3px; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p class="date">Effective Date: November 25, 2026</p>
-  <p><strong>MindForge</strong> ("the App") is a cognitive training application. Your privacy is important to us. This policy explains what data the App collects and how it is used.</p>
+  <nav class="top">
+    <div class="nav-inner">
+      <img src="logo-night.png" alt="MindForge AI" class="logo-night" width="191" height="26" />
+      <img src="logo-day.png" alt="MindForge AI" class="logo-day" width="191" height="26" />
+      <span class="eyebrow">Privacy</span>
+    </div>
+  </nav>
 
-  <h2>Data Collection</h2>
-  <p>MindForge does <strong>not</strong> collect or transmit any personal identifiers (name, email, phone number, device ID, or precise location) to external servers. Your saved profile is stored on your device, and MindForge keeps no copy of it on a server:</p>
-  <ul>
-    <li>Game scores and session history: stored locally on your device</li>
-    <li>XP, streaks, and achievement progress: stored locally on your device</li>
-    <li>App settings and preferences, including a name if you choose to enter one: stored locally on your device</li>
-  </ul>
-  <p>The only data that leaves your device is the anonymous usage events described under Product Analytics below. Those events include results of individual game sessions, such as the score and accuracy.</p>
+  <main>
+    <div class="container doc">
+      <p class="eyebrow">MindForge</p>
+      <h1>Privacy Policy</h1>
+      <p class="date">Effective Date: November 25, 2026</p>
+      <p><strong>MindForge</strong> ("the App") is a cognitive training application. Your privacy is important to us. This policy explains what data the App collects and how it is used.</p>
 
-  <h2>No Accounts Required</h2>
-  <p>The App does not require you to create an account, provide an email address, or sign in with any third-party service.</p>
+      <h2>Data Collection</h2>
+      <p>MindForge does <strong>not</strong> collect or transmit any personal identifiers (name, email, phone number, device ID, or precise location) to external servers. Your saved profile is stored on your device, and MindForge keeps no copy of it on a server:</p>
+      <ul>
+      <li>Game scores and session history: stored locally on your device</li>
+      <li>XP, streaks, and achievement progress: stored locally on your device</li>
+      <li>App settings and preferences, including a name if you choose to enter one: stored locally on your device</li>
+      </ul>
+      <p>The only data that leaves your device is the anonymous usage events described under Product Analytics below. Those events include results of individual game sessions, such as the score and accuracy.</p>
 
-  <h2>Product Analytics</h2>
-  <p>MindForge uses <strong>PostHog</strong>, a privacy-focused product analytics service, to understand how the app is used and to improve the product. The following is tracked:</p>
-  <ul>
-    <li>Named product events (game session completed, daily challenge completed, onboarding finished, review prompt shown, goal completed, app opened)</li>
-    <li>Per-event properties: game identifier, score, accuracy, difficulty level, XP earned, whether the session was part of a Daily Challenge, streak length, daily goal setting, and number of sessions played</li>
-    <li>For a completed Daily Challenge: the games it contained, the accuracy in each, and the XP earned</li>
-    <li>When onboarding is finished: the daily goal and focus area you chose, and whether a name was entered (never the name itself)</li>
-    <li>An anonymous device-level identifier (a randomly generated UUID) used only to group events from the same device across sessions</li>
-  </ul>
-  <p>MindForge <strong>does not</strong> collect:</p>
-  <ul>
-    <li>Your name, email address, phone number, or any personal identifier</li>
-    <li>Your precise location or device advertising identifier (IDFA / IDFV)</li>
-    <li>Any autocaptured interaction data (clicks, form inputs, scrolls)</li>
-    <li>Any session recordings, screenshots, or screen captures</li>
-  </ul>
-  <p>Analytics data is stored with PostHog, Inc. and is not shared with any other third parties. See <a href="https://posthog.com/privacy">PostHog's privacy policy</a> for details on their data handling.</p>
+      <h2>No Accounts Required</h2>
+      <p>The App does not require you to create an account, provide an email address, or sign in with any third-party service.</p>
 
-  <h2>Notifications</h2>
-  <p>If you enable daily reminders, the App uses your device's local notification system. Notification preferences are stored on your device and are not shared externally.</p>
+      <h2>Product Analytics</h2>
+      <p>MindForge uses <strong>PostHog</strong>, a privacy-focused product analytics service, to understand how the app is used and to improve the product. The following is tracked:</p>
+      <ul>
+      <li>Named product events (game session completed, daily challenge completed, onboarding finished, review prompt shown, goal completed, app opened)</li>
+      <li>Per-event properties: game identifier, score, accuracy, difficulty level, XP earned, whether the session was part of a Daily Challenge, streak length, daily goal setting, and number of sessions played</li>
+      <li>For a completed Daily Challenge: the games it contained, the accuracy in each, and the XP earned</li>
+      <li>When onboarding is finished: the daily goal and focus area you chose, and whether a name was entered (never the name itself)</li>
+      <li>An anonymous device-level identifier (a randomly generated UUID) used only to group events from the same device across sessions</li>
+      </ul>
+      <p>MindForge <strong>does not</strong> collect:</p>
+      <ul>
+      <li>Your name, email address, phone number, or any personal identifier</li>
+      <li>Your precise location or device advertising identifier (IDFA / IDFV)</li>
+      <li>Any autocaptured interaction data (clicks, form inputs, scrolls)</li>
+      <li>Any session recordings, screenshots, or screen captures</li>
+      </ul>
+      <p>Analytics data is stored with PostHog, Inc. and is not shared with any other third parties. See <a href="https://posthog.com/privacy">PostHog's privacy policy</a> for details on their data handling.</p>
 
-  <h2>Children's Privacy</h2>
-  <p>MindForge does not knowingly collect any personal information from children. The product analytics described above are anonymous, contain no personal identifiers, and are not linked to any individual user.</p>
+      <h2>Notifications</h2>
+      <p>If you enable daily reminders, the App uses your device's local notification system. Notification preferences are stored on your device and are not shared externally.</p>
 
-  <h2>Changes to This Policy</h2>
-  <p>We may update this Privacy Policy from time to time. Changes will be reflected by updating the effective date above.</p>
+      <h2>Children's Privacy</h2>
+      <p>MindForge does not knowingly collect any personal information from children. The product analytics described above are anonymous, contain no personal identifiers, and are not linked to any individual user.</p>
 
-  <h2>Contact</h2>
-  <p>If you have questions about this Privacy Policy, contact us at <a href="mailto:mindforgeappai@gmail.com">mindforgeappai@gmail.com</a>.</p>
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Changes will be reflected by updating the effective date above.</p>
+
+      <h2>Contact</h2>
+      <p>If you have questions about this Privacy Policy, contact us at <a href="mailto:mindforgeappai@gmail.com">mindforgeappai@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="logo-night.png" alt="MindForge AI" class="logo-night" width="191" height="26" />
+      <img src="logo-day.png" alt="MindForge AI" class="logo-day" width="191" height="26" />
+      <p>Questions about this policy? Email mindforgeappai@gmail.com.</p>
+      <div class="footer-links">
+        <a href="https://mindforgeappai.github.io/mindforge-links/">Home</a>
+        <a href="https://mindforgeappai.github.io/mindforge-science/">Research</a>
+        <a href="https://mindforgeappai.github.io/mindforge-support/">Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
